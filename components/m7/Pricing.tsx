@@ -8,7 +8,6 @@ export function PricingBand() {
     <section id="pricing" className="band band-white" aria-labelledby="price-h">
       <div className="wrap">
         <div className="sec-head reveal">
-          <p className="eyebrow">Upfront Pricing</p>
           <h2 id="price-h" className="display h-sec">What Will My Load Cost?</h2>
           <p className="lede">
             We price by how much space your junk takes up in our trailer. Slide to your load size and see

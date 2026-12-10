@@ -166,8 +166,7 @@ export function ClosingCTA({ heading = "Junk Removal in Tyler, TX You Can Count 
     <section className="band band-accent" aria-labelledby="close-h">
       <div className="wrap closing">
         <div>
-          <p className="eyebrow">Ready to Reclaim Your Space?</p>
-          <h2 id="close-h" className="display h-sec" style={{ marginTop: 14 }}>{heading}</h2>
+          <h2 id="close-h" className="display h-sec">{heading}</h2>
           <p className="lede mt-s">Get a free, no-obligation quote today. Same-day service available across Tyler and all of East Texas.</p>
         </div>
         <div className="btn-row">
@@ -179,14 +178,19 @@ export function ClosingCTA({ heading = "Junk Removal in Tyler, TX You Can Count 
   );
 }
 
+const PAGE_PHOTO = "/photos/stock/hero-crew-loading.jpg";
+
+/** Dec 10 preview: inner-page photo hero. The visible title IS the H1 and sits
+ *  over the photo (near the top on mobile); `title` becomes the short subhead. */
 export function PageHero({
-  h1, title, lede, crumbs, showCtas = true,
+  h1, title, lede, crumbs, showCtas = true, photo = PAGE_PHOTO,
 }: {
-  h1: string; title: string; lede?: string; crumbs?: { name: string; href?: string }[]; showCtas?: boolean;
+  h1: string; title: string; lede?: string; crumbs?: { name: string; href?: string }[]; showCtas?: boolean; photo?: string;
 }) {
   return (
-    <section className="page-hero on-dark">
-      <div className="wrap">
+    <section className="page-hero page-hero-photo on-dark">
+      <Image src={photo} alt="" fill priority sizes="100vw" quality={60} className="ph-img" />
+      <div className="wrap ph-inner">
         {crumbs && (
           <nav aria-label="Breadcrumb" className="crumbs">
             {crumbs.map((c, i) => (
@@ -197,8 +201,8 @@ export function PageHero({
             ))}
           </nav>
         )}
-        <h1 className="page-h1">{h1}</h1>
-        <h2 className="display h-hero" style={{ maxWidth: 900 }}>{title}</h2>
+        <h1 className="display h-page">{h1}</h1>
+        <p className="ph-sub">{title}</p>
         {lede && <p className="lede">{lede}</p>}
         {showCtas && (
           <div className="btn-row">

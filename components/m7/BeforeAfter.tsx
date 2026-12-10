@@ -19,10 +19,9 @@ const JOBS = ORDER.map((l) => BEFORE_AFTER.find((p) => p.label === l)!).filter(B
  */
 export function BeforeAfter({ id = "before-after" }: { id?: string }) {
   return (
-    <section id={id} className="band band-muted ba-band" aria-labelledby="ba-h">
+    <section id={id} className="band band-texture ba-band" aria-labelledby="ba-h">
       <div className="wrap">
         <div className="sec-head reveal">
-          <p className="eyebrow">Before &amp; After</p>
           <h2 id="ba-h" className="display h-sec">See It Gone. Drag the Slider.</h2>
           <p className="lede">See the difference a haul-off makes — storage units, yard debris, and garages. Pick one, then slide to compare.</p>
         </div>
