@@ -635,3 +635,6 @@ legend { font-family: var(--font-display); text-transform: uppercase; font-size:
 @media (max-width: 639px) { .page-hero-photo .btn-row { flex-direction: column; align-items: stretch; } }
 
 @media (prefers-reduced-motion: reduce) { .lift, .lift:hover { transition: none; transform: none; } }
+.hero-v2 .btn-row { justify-content: flex-start; }
+.hero-v2 .h2-hero { max-width: 15ch; }
+@media (min-width: 1024px) { .h2-hero { font-size: clamp(4rem, 5.2vw, 6rem); } .hero2-price { max-width: 70ch; } }
