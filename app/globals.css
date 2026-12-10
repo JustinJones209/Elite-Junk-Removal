@@ -556,7 +556,7 @@ legend { font-family: var(--font-display); text-transform: uppercase; font-size:
 @media (min-width: 1024px) { .pin { padding: 120px 0; } }
 .pin-bg { position: fixed; inset: 0; z-index: -2; }
 .pin-bg img { width: 100%; height: 100%; object-fit: cover; }
-.pin::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12,12,12,.80), rgba(12,12,12,.88)); }
+.pin::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(12,12,12,.62), rgba(12,12,12,.80)); }
 .pin-inner { position: relative; }
 .pin .lede { color: rgba(255,255,255,.9); }
 
