@@ -638,3 +638,29 @@ legend { font-family: var(--font-display); text-transform: uppercase; font-size:
 .hero-v2 .btn-row { justify-content: flex-start; }
 .hero-v2 .h2-hero { max-width: 15ch; }
 @media (min-width: 1024px) { .h2-hero { font-size: clamp(4rem, 5.2vw, 6rem); } .hero2-price { max-width: 70ch; } }
+
+/* ---------- Real-photo home hero (Dec 10 preview) ---------- */
+.hero-real .hero-img { object-position: 100% 82%; }
+.hero-real::after { background: linear-gradient(90deg, rgba(8,10,14,.84) 0%, rgba(8,10,14,.72) 30%, rgba(8,10,14,.46) 46%, rgba(8,10,14,.12) 58%, rgba(8,10,14,0) 68%), linear-gradient(180deg, rgba(8,10,14,.30) 0%, rgba(8,10,14,0) 30%, rgba(8,10,14,0) 62%, rgba(8,10,14,.62) 100%); }
+.hero-real .hero2-slogan, .hero-real .hero2-sub, .hero-real .hero2-price { text-shadow: 0 1px 3px rgba(0,0,0,.55), 0 0 16px rgba(0,0,0,.4); }
+@media (max-width: 639px) {
+  .hero-real { min-height: clamp(700px, calc(100svh - 111px - 64px), 780px); align-items: stretch; }
+  .hero-real .hero-img { object-position: 50% 100%; }
+  .hero-real::after { background: linear-gradient(180deg, rgba(8,12,24,.52) 0%, rgba(8,12,24,.34) 34%, rgba(8,12,24,.12) 50%, rgba(8,12,24,0) 58%, rgba(8,12,24,0) 66%, rgba(8,12,24,.74) 86%, rgba(8,12,24,.86) 100%); }
+  .hero-real .hero2-inner { display: flex; flex-direction: column; align-items: stretch; padding-top: 26px; padding-bottom: 36px; }
+  .hero-real .hero2-price { margin-top: auto; padding-top: 14px; }
+  .hero-real .btn-row { margin-top: 20px; margin-bottom: 14px; gap: 10px; }
+  .hero-real .btn-row .btn { min-height: 50px; padding-top: 10px; padding-bottom: 10px; }
+  .hero-real .h2-hero { font-size: 2.75rem; }
+  .hero-real .hero2-slogan { margin-top: 10px; }
+  .hero-real .hero2-sub { margin-top: 8px; }
+}
+/* Tablets: headline sits in the sky above the photo, which fades into it. */
+@media (min-width: 640px) and (max-width: 899px) {
+  .hero-real { display: block; min-height: 0; background: #27519b; padding-bottom: 45vw; }
+  .hero-real::after { display: none; }
+  .hero-real .hero-img { inset: auto 0 0 0; height: auto; aspect-ratio: 16 / 9; object-position: 50% 50%; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%); mask-image: linear-gradient(180deg, transparent 0, #000 24%); }
+  .hero-real .hero2-inner { padding-top: 56px; padding-bottom: 28px; }
+}
+@media (min-width: 900px) { .hero-real .hero2-price { max-width: 46ch; } }
+@media (min-width: 900px) and (max-width: 1099px) { .hero-real { min-height: 56.25vw; } }
