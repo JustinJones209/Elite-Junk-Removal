@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Anton, Poppins } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/m7/Header";
 import { Footer } from "@/components/m7/Footer";
 import { MobileBar, FloatingGus } from "@/components/m7/MobileBar";
 import { Enhancer } from "@/components/m7/Enhancer";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { SITE_URL, PHONE_TEL, EMAIL, BUSINESS, SERVICE_AREAS, SOCIALS, SERVICES } from "@/lib/site";
 
 // M7: heavy condensed uppercase display + clean humanist body. 3 weights total.
@@ -79,25 +79,11 @@ const schema = {
   ],
 };
 
-const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${anton.variable} ${poppins.variable}`}>
       <body>
-        {gaMeasurementId && (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`} strategy="afterInteractive" />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`
-                window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaMeasurementId}');
-              `}
-            </Script>
-          </>
-        )}
+        <GoogleAnalytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <Header />
         <main id="main">{children}</main>
