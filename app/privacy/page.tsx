@@ -21,6 +21,9 @@ export default function PrivacyPage() {
             only to prepare your quote and contact you about your job. We don&apos;t sell or share them.
           </p>
           <p className="lede mt-m">
+            This site uses Google Analytics to understand site traffic.
+          </p>
+          <p className="lede mt-m">
             Questions or want your info deleted? Call {PHONE_DISPLAY} or email{" "}
             <a className="prose-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.
           </p>

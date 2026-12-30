@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type BaseSyntheticEvent } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Loader2, ArrowRight, ArrowLeft } from "lucide-react";
 import { getFormToken, submitQuote } from "@/app/actions";
+import { trackGenerateLead } from "@/lib/analytics";
 import {
   quoteSchema,
   SERVICE_TYPES,
@@ -32,10 +33,9 @@ export function QuoteForm({ variant = "full" }: QuoteFormProps) {
   const isFull = variant === "full";
   const p = isFull ? "q" : "hq"; // unique ids when two forms could exist
   // Spam guard: signed form timer (checked on the server) + hidden honeypot.
-  const tokenRef = useRef<string>("");
-  const honeypotRef = useRef<HTMLInputElement>(null);
+  const [formToken, setFormToken] = useState("");
   useEffect(() => {
-    getFormToken().then((t) => { tokenRef.current = t; }).catch(() => {});
+    getFormToken().then(setFormToken).catch(() => {});
   }, []);
 
   const {
@@ -55,15 +55,22 @@ export function QuoteForm({ variant = "full" }: QuoteFormProps) {
     },
   });
 
-  const onSubmit = async (values: QuoteFormValues) => {
+  const onSubmit = async (values: QuoteFormValues, event?: BaseSyntheticEvent) => {
     setFormError(null);
+    const form = event?.target;
+    const websiteField =
+      form instanceof HTMLFormElement ? form.elements.namedItem("website") : null;
+    const website = websiteField instanceof HTMLInputElement ? websiteField.value : "";
     try {
       const result = await submitQuote({
         ...values,
-        website: honeypotRef.current?.value ?? "",
-        _ft: tokenRef.current,
+        website,
+        _ft: formToken,
       });
       if (result.success) {
+        // Count the lead here, not on /thank-you, so a refresh or a direct
+        // visit to the confirmation page cannot fire generate_lead again.
+        trackGenerateLead();
         router.push("/thank-you");
       } else {
         setFormError(result.message);
@@ -94,7 +101,7 @@ export function QuoteForm({ variant = "full" }: QuoteFormProps) {
       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
         <label>
           Leave this empty
-          <input ref={honeypotRef} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       </div>
       <ol className="steps-bar" data-steps-bar hidden>
